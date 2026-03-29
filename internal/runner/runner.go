@@ -143,13 +143,14 @@ func Deploy(srv *script.Service, scriptID string, versionNumber int64) (string, 
 }
 
 // Execute runs the docscripterRun function via scripts.run with devMode=true.
-func Execute(srv *script.Service, deploymentID, docID string) (any, error) {
+// The Go client's Scripts.Run takes the script project ID (not a deployment ID).
+func Execute(srv *script.Service, scriptID, docID string) (any, error) {
 	req := &script.ExecutionRequest{
 		Function:   "docscripterRun",
 		Parameters: []any{docID},
 		DevMode:    true,
 	}
-	op, err := srv.Scripts.Run(deploymentID, req).Do()
+	op, err := srv.Scripts.Run(scriptID, req).Do()
 	if err != nil {
 		return nil, fmt.Errorf("scripts.run: %w", err)
 	}

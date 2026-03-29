@@ -139,7 +139,7 @@ func main() {
 	}
 
 	logVerbose("executing script against document %s", docID)
-	result, err := runner.Execute(srv, cfg.DeploymentID, docID)
+	result, err := runner.Execute(srv, cfg.ScriptID, docID)
 	if err != nil {
 		if scriptErr, ok := err.(*runner.ScriptError); ok {
 			fmt.Fprintln(os.Stderr, scriptErr.Error())
