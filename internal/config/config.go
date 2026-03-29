@@ -14,13 +14,15 @@ type Config struct {
 	DeploymentID string `json:"deployment_id"`
 }
 
-// Dir returns the config directory path, creating it if necessary.
+// Dir returns the config directory path (~/.config/docscripter), creating it
+// if necessary. We use ~/.config unconditionally rather than the OS-specific
+// UserConfigDir so the path is predictable across platforms.
 func Dir() (string, error) {
-	base, err := os.UserConfigDir()
+	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, dirName)
+	dir := filepath.Join(home, ".config", dirName)
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return "", err
 	}
