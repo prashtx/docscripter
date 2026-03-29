@@ -1,0 +1,8 @@
+# Binaries
+docscripter
+*.exe
+
+# OAuth credentials and tokens (never commit these)
+credentials.json
+token.json
+config.json
